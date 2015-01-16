@@ -3,7 +3,8 @@ Next it's important to know that Screeenly doesn't store your screenshots foreve
 
 ## Available API Endpoints
 
-The base url for all API calls is **`http://screeenly.com/api/v1`**.
+The base url for all API calls is **`http://screeenly.com/api/v1`**.  
+The response type is always JSON.
 
 ### 1. `/fullsize`
 
