@@ -5,7 +5,7 @@ This wiki is the main source of documentation for developers who want to use the
 
 ## Quick Navigation
 
-- [I want to use the API](#)
+- [I want to use the API](https://github.com/stefanzweifel/screeenly/wiki/Use-the-API)
 - [I want to contribute to the project](#)
 
 ## Questions or need help?
