@@ -24,7 +24,7 @@ Create a screenshot of a given URL.
 | keyname | Description |
 | ------- |-------------|
 | path | Path to image file on Screeenly server |
-| base64 | Base64-string of image file. Can be used in `src`-Attribute of `img`-Tag  |
+| base64 | Base64-string of image file. Can be used in `src`-Attribute of `img`-Tag (eg. `<img src="$response->base64">`)  |
 | base64_raw | Base64-string of image file. Can be used, if you want to store the image directly to a file |
 
 ##### Error
