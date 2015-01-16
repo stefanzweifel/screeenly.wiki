@@ -18,3 +18,28 @@ Create a screenshot of a given URL.
 | height | integer | optional |  | Height of screenshot |
 | width | integer | optional |  | Width of screenshot viewport (300 equals mobile device) |
 
+#### Response structure
+
+##### Success
+| keyname | Description |
+| ------- |-------------|
+| path | Path to image file on Screeenly server |
+| base64 | Base64-string of image file. Can be used in `src`-Attribute of `img`-Tag  |
+| base64_raw | Base64-string of image file. Can be used, if you want to store the image directly to a file |
+
+##### Error
+| keyname | Description |
+| ------- |-------------|
+| title   | Title message |
+| message | Description of accoured error |
+
+## A word about errors
+
+Everything else than HTTP status 200 should be considered as an error!
+
+| HTTP Code | Description |
+| --------- | ----------- |
+| 200       | All is fine |
+| 401       | Authorization failed. No or wrong API Key used |
+| 400       | Validation Error, checkout the response message! |
+| 500       | Something went wrong in the API |
