@@ -1,12 +1,10 @@
-Welcome to **Screeenly**. An open-source API for developers to easily create screenshots from websites. The application is powered by [Laravel](http://laravel.com) and [PhantomJS](http://phantomjs.org/).
+Hi and thanks for checking out **screeenly**.
 
-This wiki is the main source of documentation for developers who want to use the API or to developers who want to contribute to the project.
+screeenly is an open source PHP application with one single purpose: Provide a simple to use API to generate screenshots from websites.
 
+You can find the latest version on [screeenly.com](http://screeenly.com).
 
-## Quick Navigation
-
-- [I want to use the API](https://github.com/stefanzweifel/screeenly/wiki/Use-the-API)
-- [I want to contribute to the project](https://github.com/stefanzweifel/screeenly/wiki/Contribute)
+This wiki holds the official documentation on how to consume the API, how to contribute and self host the application.
 
 ## Questions or need help?
 
