@@ -5,7 +5,7 @@ In screeenly I've decieded to split the actual application code from the Laravel
 
 ## The `/modules/Screeenly` folder
 
-This folder contains as already said the core of the application. In this section I would like to point out what each sub folder contains and how it's content is used throught the application.
+This folder contains as already said the core of the application. In this section I would like to point out what each subfolder contains and how its content is used throughout the application.
 
 ### `Contracts`
 
