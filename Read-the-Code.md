@@ -1,7 +1,7 @@
 # Read the Code or "How is the app structured?"
 
 At its core screeenly is a [Laravel](http://laravel.com) 5.4 application. In a typical Laravel installation the logic and all classes of the application are stored in the `/app` folder.
-In screeenly I've decieded to split the acutal application code from the Laravel "Core" code. The important screeenly code is stored in `/modules/Screeenly`.
+In screeenly I've decieded to split the actual application code from the Laravel "Core" code. You find the screeenly code in `/modules/Screeenly`.
 
 ## The `/modules/Screeenly` folder
 
