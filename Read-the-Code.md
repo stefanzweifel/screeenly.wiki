@@ -10,7 +10,8 @@ This folder contains as already said the core of the application. In this sectio
 ### `Contracts`
 
 Contracts contains interfaces which are bound in Laravels IoC Container. There's for example a `CanCaptureScreenshot` Interface. This interface is implemented by the `PhantomJsBrowser` class.
-If I would like to use a different technology to capture screenshots I could create a new class which implements this interface. Then I simply would have to switch the binding in the `ScreeenlyServiceProvider`.
+If I would like to use a different technology to capture screenshots I could create a new class which implements this interface. 
+Then I simply would have to switch the binding in the `ScreeenlyServiceProvider`.
 
 ### `Entities`
 
@@ -20,7 +21,7 @@ Entities contains simple PHP Objects / Classes with the only purpose to improve 
 
 Guards contains custom Authentication Guards. You can read more about Guards [here](https://laravel.com/docs/5.4/authentication).
 The `ScreeenlyTokenGuard` is responsible for the authentication of a user during an API call.
-The class reads the provided ApiKey and checks if it's a valid key. The corresponding user is than to the current Request Object.
+The class reads the provided ApiKey and checks if it's a valid key. The corresponding user is than added to the current Request Object.
 
 ### `Http`
 
@@ -33,11 +34,11 @@ The application is thankfully quite small and doesn't have many models.
 
 ### `Procedures`
 
-Procedures contains a configuration file consumed by `PhantomJs`. Here we've defined the User Agent String screeenly used when capturing the screenshot.
+Procedures contains a configuration file consumed by `PhantomJs`. Here we've defined the User Agent String screeenly uses when capturing the screenshot.
 
 ### `Providers`
 
-The Providers folder contains our `ScreeenlyServiceProvider`. This class registers our custom View Namespace, binds our `CanCaptureScreenshot` Interface to a Class which implements this Contract and registers our `ScreeenlyTokenGuard`.
+The Providers folder contains our `ScreeenlyServiceProvider`. This class registers our custom View Namespace, binds our `CanCaptureScreenshot` Interface to a an Implementation and registers our `ScreeenlyTokenGuard`.
 
 ### `Resources`
 
