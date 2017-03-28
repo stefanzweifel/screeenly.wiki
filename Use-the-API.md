@@ -18,6 +18,7 @@ Create a screenshot of a given URL.
 | url      | string      | required| http://screeenly.com | Website which should be captured |
 | height | integer | optional |  | Height of screenshot |
 | width | integer | optional |  | Width of screenshot viewport (300 equals mobile device) |
+| delay | integer | optional | 1 | Delay in seconds before a screenshot should be taken (max 10 seconds) |
 
 #### Response structure
 
