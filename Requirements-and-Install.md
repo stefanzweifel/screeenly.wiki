@@ -1,6 +1,6 @@
 # Server Requirements
 
-screeenly is a PHP application and therefore needs a PHP to run. The following are the basic server requirements you need to run the application:
+screeenly is a PHP application and therefore needs PHP to run. The following are the basic server requirements you need to run the application:
 
 - PHP 7.0 or newer
 - MySQL 5.6 or newer (or any other SQL server)
