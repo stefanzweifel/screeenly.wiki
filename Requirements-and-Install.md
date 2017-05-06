@@ -15,9 +15,9 @@ If you would like to update the CSS and Javascript of the application you also n
 
 --------------------
 
-# Installation
+# Installation
 
-## Get the code
+## Get the code
 
 You can get the latest version by cloning the repository. Run `composer install` to install necessary php dependencies.
 
@@ -55,14 +55,14 @@ npm install
 
 ## Compile assets for local development
 
-When you're working on screeenly localy you don't want to minify your CSS and Javascript (It helps when debugging your code).
+When you're working on screeenly locally you don't want to minify your CSS and Javascript (It helps when debugging your code).
 By running the following code `webpack` compiles the SASS and Javascript files.
 
 ```shell
 npm run dev
 ```
 
-If you don't want to run this command over and over again when you're making changes to your CSS and Javascript you can also run the following command.
+If you don't want to run this command over and over again when you're making changes to your CSS and Javascript, you can also run the following command.
 
 ```shell
 npm run watch
