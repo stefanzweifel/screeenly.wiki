@@ -7,7 +7,7 @@ In screeenly I've decieded to split the actual application code from the Laravel
 
 This folder contains as already said the core of the application. In this section I would like to point out what each subfolder contains and how its content is used throughout the application.
 
-### `Contracts`
+### `Contracts`
 
 Contracts contains interfaces which are bound in Laravels IoC Container. There's for example a `CanCaptureScreenshot` Interface. This interface is implemented by the `PhantomJsBrowser` class.
 If I would like to use a different technology to capture screenshots I could create a new class which implements this interface. 
