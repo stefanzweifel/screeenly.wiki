@@ -1,5 +1,5 @@
 To use the API, you must have an API key. Just sign up for an account at [screeenly.com](http://screeenly.com). You find your API key at the dashboard.    
-Next it's important to know that Screeenly doesn't store your screenshots forever. **12 hours after the creation of a screenshot, the file will be deleted on the server!**
+Next it's important to know that Screeenly doesn't store your screenshots forever. **1 hour after the creation of a screenshot, the file will be deleted on the server!**
 
 ## Available API Endpoints
 
