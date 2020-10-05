@@ -86,5 +86,5 @@ In production, your CSS and Javascript files should be minified.
 Run the following command to minify and uglify the CSS and Javascript files.
 
 ```shell
-npm run production
+npm run prod
 ```
