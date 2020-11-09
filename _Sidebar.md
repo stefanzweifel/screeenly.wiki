@@ -9,6 +9,6 @@
 - [[Examples]]
 
 
-##### Hosting
+##### Self Hosting
 
 - [[Requirements and Install]]
