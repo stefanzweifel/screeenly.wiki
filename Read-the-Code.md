@@ -32,10 +32,6 @@ The Http folder is very similar to the default Http folder found in every Larave
 Models contains the [Eloquent](https://laravel.com/docs/5.4/eloquent) Models of the application.
 The application is thankfully quite small and doesn't have many models.
 
-### `Procedures`
-
-Procedures contains a configuration file consumed by `PhantomJs`. Here we've defined the User Agent String screeenly uses when capturing the screenshot.
-
 ### `Providers`
 
 The Providers folder contains our `ScreeenlyServiceProvider`. This class registers our custom View Namespace, binds our `CanCaptureScreenshot` Interface to a an Implementation and registers our `ScreeenlyTokenGuard`.
