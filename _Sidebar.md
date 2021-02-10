@@ -12,3 +12,4 @@
 ##### Self Hosting
 
 - [[Requirements and Install]]
+- [[Deploy to Heroku]]
