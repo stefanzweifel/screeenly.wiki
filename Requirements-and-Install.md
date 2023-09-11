@@ -2,7 +2,7 @@
 
 screeenly is a PHP application and therefore needs PHP to run. The following are the basic server requirements you need to run the application:
 
-- PHP 7.2.5 or higher
+- PHP 8.0 or higher
 - MySQL 5.6 or higher (or any other SQL server)
 - Shell Access
 - Access to [`composer`](https://getcomposer.org)
