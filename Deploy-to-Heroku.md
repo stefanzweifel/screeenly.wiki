@@ -1,5 +1,7 @@
-You can host your own version of screeenly on [Heroku](https://www.heroku.com/) for free.(*)
+You can host your own version of screeenly on [Heroku](https://www.heroku.com/).
 This page will guide you through the steps required to set everything up.
+
+> **Note:** Heroku no longer offers a free tier, so the app now needs a paid dyno and a paid Postgres plan. `app.json` still references the `jontewks/puppeteer-heroku-buildpack` buildpack, which was written for older Puppeteer versions. screeenly now uses Puppeteer 24 and `chrome-headless-shell`, and this guide has not been re-tested with them. If the deployment fails to find Chrome, set `SCREEENLY_USE_AWS_LAMBDA_BROWSER=true` and follow [[Requirements and Install]] to run screenshots on AWS Lambda. Ask in [the discussions](https://github.com/stefanzweifel/screeenly/discussions) if you get stuck.
 
 Before we start, a few requirements and notes:
 
@@ -34,7 +36,7 @@ Unfortunately this step could not be automated with the "Deploy to Heroku" butto
 |---------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | APP_DEBUG                 | false                                                                | Indicates if debugging information should displayed, if an Exception is thrown                                                                                                                                                                                                               |
 | APP_ENV                   | production                                                           | The environment the app is in. This should always be "production"                                                                                                                                                                                                                            |
-| APP_KEY                   | `base64:abc123…`                                                           | A [Laravel encryption key](https://laravel.com/docs/8.x/encryption#configuration). You can copy and paste a new encryption from [this website](https://laravel-encryption-key-generator.vercel.app/).                                                                                                                                                                                                                                                                                     |
+| APP_KEY                   | `base64:abc123…`                                                           | A [Laravel encryption key](https://laravel.com/docs/13.x/encryption#configuration). You can copy and paste a new encryption from [this website](https://laravel-encryption-key-generator.vercel.app/).                                                                                                                                                                                                                                                                                     |
 | APP_NAME                  | screeenly                                                            | The name of the application                                                                                                                                                                                                                                                                  |
 | APP_URL                   | https://unique-name.herokuapp.com                                    | The URL to access your version of screeenly. Should be the unique URL you've got from Heroku.                                                                                                                                                                                                |
 | DB_CONNECTION             | pgsql                                                                | The database driver used to connect to your database. Leave this as "pqsql" to connect to the Postgres database created during the deployment.                                                                                                                                               |
@@ -110,10 +112,9 @@ Congrats! You've successfully deployed your own version of screeenly! 🎉
 
 ## Footnotes
 
-### Heroku Free Tier
+### Heroku Pricing
 
-The free tier of Heroku isn't suited for real-world production apps which you rely on 24 hours per day.   
-However, it works well for apps like screeenly which you only might need a couple of times per day or even per week or month.
+Heroku has removed its free tier. Check the [current Heroku pricing](https://www.heroku.com/pricing) before you deploy. An app you only need a couple of times per day or month can run on the cheapest dyno and database plan.
 
 
 ### Help I'm stuck!

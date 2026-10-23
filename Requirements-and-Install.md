@@ -1,27 +1,25 @@
 # Server Requirements
 
-screeenly is a PHP application and therefore needs PHP to run. The following are the basic server requirements you need to run the application:
+screeenly is a [Laravel 13](https://laravel.com) application. You need the following to run it:
 
-- PHP 8.0 or higher
-- MySQL 5.6 or higher (or any other SQL server)
-- Shell Access
-- Access to [`composer`](https://getcomposer.org)
+- PHP 8.5 or newer
+- [Composer](https://getcomposer.org) 2
+- MySQL, PostgreSQL or SQLite
+- Shell access
+- Node.js 22 or newer and npm
+- Chrome for Puppeteer
 
-In order to create Screenshots, you need node, npm, puppeteer and Chrome installed on your server. screeenly.com runs on a Laravel Forge provisioned DigitalOcean Droplet. I've installed all of the mentioned tools by following [this Guide](https://github.com/spatie/browsershot#requirements):
+screenshots are created with [Browsershot](https://github.com/spatie/browsershot), which drives Chrome through Puppeteer. Check the [Browsershot requirements](https://spatie.be/docs/browsershot/v5/requirements) for the system libraries Chrome needs on your distribution.
+
+After `npm ci` has installed Puppeteer, download the Chrome build screeenly uses:
 
 ```shell
-curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
-sudo apt-get install -y nodejs gconf-service libasound2 libatk1.0-0 libc6 libcairo2 libcups2 libdbus-1-3 libexpat1 libfontconfig1 libgcc1 libgconf-2-4 libgdk-pixbuf2.0-0 libglib2.0-0 libgtk-3-0 libnspr4 libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 libx11-xcb1 libxcb1 libxcomposite1 libxcursor1 libxdamage1 libxext6 libxfixes3 libxi6 libxrandr2 libxrender1 libxss1 libxtst6 ca-certificates fonts-liberation libappindicator1 libnss3 lsb-release xdg-utils wget
-sudo npm install --global --unsafe-perm puppeteer
-sudo chmod -R o+rx /usr/lib/node_modules/puppeteer/.local-chromium
+npx puppeteer browsers install chrome-headless-shell
 ```
 
+Puppeteer 24 doesn't ship Chrome with the npm package, so this step is required. The CI workflow of the repository does the same.
 
-If you would like to update the CSS and Javascript of the application you also need the following tools installed:
-
-- `node` 6.0 or newer
-- `node`, `npm` / `yarn` to install Frontend dependencies
-- `webpack` to build CSS and Javascript assets
+If you can't run Chrome on your server, screeenly can create screenshots on AWS Lambda instead. See [Screenshots on AWS Lambda](#screenshots-on-aws-lambda).
 
 --------------------
 
@@ -29,62 +27,111 @@ If you would like to update the CSS and Javascript of the application you also n
 
 ## Get the code
 
-You can get the latest version by cloning the repository. Run `composer install` to install necessary PHP dependencies.
+Clone the repository and install the PHP and Node dependencies.
 
 ```shell
 cd /path/to/web/server
 git clone https://github.com/stefanzweifel/screeenly.git .
-composer install
+composer install --no-dev --optimize-autoloader
+npm ci
+npx puppeteer browsers install chrome-headless-shell
 ```
+
+The compiled CSS and JavaScript files are committed to the repository. You only need to build them again if you change files in `resources/js` or `resources/sass` (see [Build the frontend assets](#build-the-frontend-assets)).
 
 ## Initial setup and configuration
 
-All configuration options are stored in an `.env` file. You can copy the example file and adjust it to your needs.
+All configuration options are stored in an `.env` file. Copy the example file and adjust it to your needs.
 
 ```shell
 cp .env.example .env
 php artisan key:generate
 ```
 
+The following settings matter most:
+
+| Variable | Description |
+| -------- | ----------- |
+| `APP_URL` | The public URL of your installation. URLs in API responses are built from this value, so use `https://…` if you serve the app over HTTPS. |
+| `DB_*` | Database connection. Set `DB_CONNECTION` to `mysql`, `pgsql` or `sqlite`. |
+| `MAIL_*` | Valid mail credentials are needed for the password-reset flow. Use `MAIL_SCHEME=smtps` for implicit TLS (port 465). Leave it empty for STARTTLS (port 587). |
+| `GITHUB_CLIENT_ID`, `GITHUB_SECRET`, `GITHUB_REDIRECT_URL` | Credentials of a [GitHub OAuth application](https://github.com/settings/applications/new). Users can sign in with GitHub. |
+| `SCREEENLY_DISK` | The filesystem disk where screenshots are stored. Defaults to `public`. Use `s3` to store them in an AWS S3 bucket. |
+| `SCREEENLY_DISABLE_SANDBOX` | Set to `true` to start Chrome without its sandbox. Needed on some hosts, for example when Chrome runs as root. [More information](https://github.com/stefanzweifel/screeenly/issues/174#issuecomment-423438612) |
+| `SCREEENLY_USE_AWS_LAMBDA_BROWSER` | Set to `true` to create screenshots on AWS Lambda. |
+| `SESSION_SECURE_COOKIE` | Set to `true` when the app is served over HTTPS. |
+
+Older names such as `CACHE_DRIVER` and `FILESYSTEM_DRIVER` still work, but the current names are `CACHE_STORE` and `FILESYSTEM_DISK`. `BROADCAST_DRIVER` and `MAIL_ENCRYPTION` are no longer used.
+
 ### Migrate your database
 
-screeenly stores its data in a database. After defining the database connection in your `.env` file you can migrate your database with the following command.
+screeenly stores its data in a database. After defining the database connection in your `.env` file, migrate the database:
 
 ```shell
 php artisan migrate --force
 ```
 
-# (Optional) Install Frontend dependencies
+### Link the public storage
 
-screeenly uses [Laravel Mix](http://github.com/laravel/mix) to build its CSS and Javascript assets. In order to build those artefacts you have to install various `node`-modules with the following commands
-
-```shell
-yarn install
-npm install
-```
-
-## Compile assets for local development
-
-When you're working on screeenly locally you don't want to minify your CSS and Javascript (It helps when debugging your code).
-By running the following code `webpack` compiles the SASS and Javascript files.
+With `SCREEENLY_DISK=public`, screenshots are served from `storage/app/public`. Link that folder to `public/storage`:
 
 ```shell
-npm run dev
+php artisan storage:link
 ```
 
-If you don't want to run this command over and over again when you're making changes to your CSS and Javascript, you can also run the following command.
+### Run the scheduler
+
+Screenshots are deleted from the server one hour after their creation. The command `screeenly:cleanup` does this and the scheduler runs it every hour. Add the following cron entry so the scheduler runs:
+
+```
+* * * * * cd /path/to/web/server && php artisan schedule:run >> /dev/null 2>&1
+```
+
+### Optimize for production
 
 ```shell
-npm run watch
+php artisan optimize
 ```
 
-Webpack will then watch for file changes and run the necessary commands on its own.
+Run it again after each deployment, and reload PHP-FPM.
 
-## Compile assets for production
+## Screenshots on AWS Lambda
 
-In production, your CSS and Javascript files should be minified.
-Run the following command to minify and uglify the CSS and Javascript files.
+screeenly can run Chrome on AWS Lambda through [Sidecar](https://hammerstone.dev/sidecar/docs/main/overview) and [`wnx/sidecar-browsershot`](https://github.com/stefanzweifel/sidecar-browsershot). In that case the server doesn't need Chrome.
+
+1. Follow the [Sidecar setup guide](https://hammerstone.dev/sidecar/docs/main/configuration) to create the AWS credentials, the S3 artifact bucket and the execution role.
+2. Set the values in `.env`:
+
+   ```
+   SCREEENLY_USE_AWS_LAMBDA_BROWSER=true
+   SIDECAR_ACCESS_KEY_ID=
+   SIDECAR_SECRET_ACCESS_KEY=
+   SIDECAR_REGION=
+   SIDECAR_ARTIFACT_BUCKET_NAME=
+   SIDECAR_EXECUTION_ROLE=
+   ```
+3. Deploy the Lambda function:
+
+   ```shell
+   php artisan sidecar:deploy --activate
+   ```
+
+Run `sidecar:deploy --activate` again after you update `wnx/sidecar-browsershot`.
+
+## Build the frontend assets
+
+screeenly uses [Laravel Mix](https://laravel-mix.com) (webpack) to build its CSS and JavaScript. You need this only when you change files in `resources/js` or `resources/sass`. The built files in `public/css`, `public/js` and `public/mix-manifest.json` are committed, so commit them after a rebuild.
 
 ```shell
-npm run prod
+npm run dev      # build without minification, for local development
+npm run watch    # rebuild on every file change
+npm run build    # minified build for production (npm run prod does the same)
 ```
+
+## Run the tests
+
+```shell
+vendor/bin/phpunit
+```
+
+The tests use an in-memory SQLite database and a fake browser, so they don't need Chrome. Format the PHP code with `composer format` before you commit.

@@ -1,4 +1,4 @@
-### 📸 screeenly 
+### 📸 screeenly
 
 - [[Home]]
 - [[Read the Code]]
@@ -7,7 +7,6 @@
 
 - [[Use the API]]
 - [[Examples]]
-
 
 ##### Self Hosting
 

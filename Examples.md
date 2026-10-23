@@ -1,4 +1,4 @@
-List of working examples. (If you have written an example in another language send us a link and we add it here).
+List of examples. If you have written an example in another language, open a discussion on GitHub with a link and we'll add it here.
 
 ## PHP Guzzle
 
@@ -13,20 +13,20 @@ use GuzzleHttp\Psr7\Response;
 class HttpClient
 {
     /**
-     * Make Request to Screenly to take screenshot of given URL
+     * Make request to screeenly to take screenshot of given URL
      * @param  string $url
      * @return \GuzzleHttp\Psr7\Response
      */
     public function get(string $url): Response
     {
-        return (new Client())->request('POST', 'https://secure.screeenly.com/api/v1/fullsize', [
+        return (new Client())->request('POST', 'https://screeenly.com/api/v1/fullsize', [
             'headers' => [
                 'Content-Type' => 'application/x-www-form-urlencoded',
                 'Accept' => 'application/json',
             ],
             'form_params' => [
                 'key' => 'YOUR_API_TOKEN',
-                'url' => $url
+                'url' => $url,
             ],
         ]);
     }
@@ -42,9 +42,15 @@ $response = (new HttpClient())->get('https://en.wikipedia.org/wiki/Special:Rando
 $jsonBody = json_decode($response->getBody()->getContents(), true);
 
 $path = $jsonBody['path'];
+$base64 = $jsonBody['base64_raw'];
 ```
 
 
-## PHP CURL
-Very simple CURL example.    
-https://gist.github.com/stefanzweifel/968e68785277013ac214
+## cURL
+
+```shell
+curl -X POST https://screeenly.com/api/v1/fullsize \
+  -H "Accept: application/json" \
+  -d "key=YOUR_API_TOKEN" \
+  -d "url=https://en.wikipedia.org/wiki/Special:Random"
+```
